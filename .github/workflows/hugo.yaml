@@ -55,6 +55,33 @@ jobs:
         with:
           path: ./public
 
+      - name: 记录本次博客更新
+        if: always()
+        continue-on-error: true
+        env:
+          BEFORE: ${{ github.event.before }}
+          BUILD_STATUS: ${{ job.status }}
+        run: |
+          {
+            printf '## 博客更新日志\n\n'
+            TZ=UTC-8 date '+- 北京时间：%F %T %z'
+            printf -- '- 提交：[%s](%s/%s/commit/%s)\n' "${GITHUB_SHA:0:7}" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_SHA"
+            printf -- '- 构建及产物上传：%s\n' "$BUILD_STATUS"
+            if [[ "$GITHUB_EVENT_NAME" != push ]]; then
+              printf -- '- 手动部署，不统计推送差异。\n'
+            elif git rev-parse --verify --quiet "${BEFORE}^{commit}" > /dev/null; then
+              printf '\n文章目录变更（A 新增、M 修改、D 删除）：\n\n'
+              changes=$(git -c core.quotePath=false diff --no-renames --name-status "$BEFORE" "$GITHUB_SHA" -- content/posts/)
+              if [[ -n "$changes" ]]; then
+                while IFS= read -r line; do printf '    %s\n' "$line"; done <<< "$changes"
+              else
+                printf '本次推送未更改文章目录。\n'
+              fi
+            else
+              printf -- '- 无可用的推送前版本，请查看提交详情。\n'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
   deploy:
     environment:
       name: github-pages
@@ -65,3 +92,17 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: 记录 Pages 部署结果
+        if: always()
+        continue-on-error: true
+        env:
+          DEPLOY_STATUS: ${{ steps.deployment.outcome }}
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          {
+            printf '## GitHub Pages 部署\n\n结果：%s\n' "$DEPLOY_STATUS"
+            if [[ "$DEPLOY_STATUS" == success && -n "$PAGE_URL" ]]; then
+              printf '\n[打开站点](%s)\n' "$PAGE_URL"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

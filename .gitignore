@@ -4,6 +4,9 @@
 /assets/jsconfig.json
 .hugo_build.lock
 
+# 本地写作与上传记录（可能包含未公开的草稿信息）
+/UPLOAD_LOG.md
+
 # 系统与编辑器
 .DS_Store
 Thumbs.db
