@@ -1,0 +1,114 @@
+# =====================================================================================
+# 站点基础配置
+# 文档：https://fixit.lruihao.cn/docs/getting-started/configuration/
+# =====================================================================================
+
+title = "Liaguone 的博客"
+# 部署后请改成你的实际域名（如 https://liaguone.github.io/blog/）
+baseURL = "https://Liaguone.github.io/"
+theme = "FixIt"
+
+defaultContentLanguage = "zh-cn"
+hasCJKLanguage = true
+timeZone = "Asia/Shanghai"
+enableRobotsTXT = true
+enableEmoji = true
+enableGitInfo = false
+
+[markup]
+_merge = "shallow"
+
+[outputs]
+_merge = "shallow"
+
+[taxonomies]
+_merge = "shallow"
+
+# -------------------------------------------------------------------------------------
+# 语言配置
+# -------------------------------------------------------------------------------------
+
+[languages]
+[languages.zh-cn]
+locale = "zh-CN"
+label = "简体中文"
+weight = 1
+
+# -------------------------------------------------------------------------------------
+# 导航菜单
+# -------------------------------------------------------------------------------------
+
+[menus]
+[[menus.main]]
+identifier = "archives"
+name = "归档"
+url = "archives/"
+weight = 1
+[menus.main.params]
+icon = "fa-solid fa-archive"
+
+[[menus.main]]
+identifier = "categories"
+name = "分类"
+url = "categories/"
+weight = 2
+[menus.main.params]
+icon = "fa-solid fa-folder-tree"
+
+[[menus.main]]
+identifier = "tags"
+name = "标签"
+url = "tags/"
+weight = 3
+[menus.main.params]
+icon = "fa-solid fa-tags"
+
+# -------------------------------------------------------------------------------------
+# 主题配置
+# 完整参数说明：https://fixit.lruihao.cn/docs/getting-started/configuration/params/
+# -------------------------------------------------------------------------------------
+
+[params]
+version = "1.0.X"
+description = "Liaguone 的个人博客，记录技术、生活与思考。"
+keywords = ["博客", "Hugo", "FixIt"]
+default_theme = "auto"
+# 站点创建年份（显示在页脚）
+since = "2026"
+# 关闭作者归档页（Hugo 0.173 下主题的内容适配器会报路径警告）
+author_archive = false
+
+[params.author]
+name = "Liaguone"
+
+[params.header.title]
+name = "Liaguone 的博客"
+
+[params.header.subtitle]
+name = "记录 · 分享 · 成长"
+typeit = true
+
+[params.footer]
+since = "2026"
+
+[params.footer.powered]
+enable = true
+
+[params.social]
+GitHub = "Liaguone"
+
+[params.home.profile]
+enable = true
+title = "Liaguone"
+subtitle = "记录 · 分享 · 成长"
+typeit = true
+contribution = false
+fullscreen = true
+
+[params.home.posts]
+enable = true
+paginate = 6
+
+[params.search]
+enable = true
+type = "fuse"
