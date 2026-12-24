@@ -1,0 +1,38 @@
+{{ define "title" }}
+  {{- T "allSome" (dict "Some" (T .Data.Plural)) -}}
+  {{- if site.Params.with_site_title }} {{ site.Params.title_delimiter }} {{ site.Title }}{{ end -}}
+{{ end }}
+
+{{ define "content" }}
+  {{/* FixIt 使用的 .Data.Terms 不包含只有 _index.md、尚无文章的分类。 */}}
+  {{ $terms := where (where site.Pages "Kind" "term") "Type" .Type }}
+  {{ $icon := partial "function/get-taxonomy-icon.html" (dict "Taxonomy" .Data.Singular "Slot" "title") }}
+  {{ $cardIcon := partial "function/get-taxonomy-icon.html" (dict "Taxonomy" .Data.Singular "Slot" "card") }}
+  <div class="page archive">
+    {{ partial "section/archive-header.html" (dict "Pages" $terms "Title" (T "allSome" (dict "Some" (T .Data.Plural))) "Icon" $icon) }}
+    <div class="taxonomy-cards categories">
+      {{ range sort $terms "Pages.Len" "desc" }}
+        <div class="card-item">
+          <div class="card-item-wrapper">
+            <h2 class="card-item-title">
+              <a href="{{ .RelPermalink }}">
+                {{- partial "plugin/icon.html" (dict "Class" $cardIcon) -}}
+                <sup class="me-1">{{ len .Pages }}</sup>{{ .Title }}
+              </a>
+            </h2>
+            {{ range first 5 .Pages }}
+              <article class="archive-item">
+                <a href="{{ .RelPermalink }}" class="archive-item-link">{{ .LinkTitle }}</a>
+              </article>
+            {{ else }}
+              <p>{{ .Description }}</p>
+            {{ end }}
+            {{ if gt (len .Pages) 5 }}
+              <div class="more-post"><a href="{{ .RelPermalink }}" class="more-single-link">{{ T "pagination.more" }} >></a></div>
+            {{ end }}
+          </div>
+        </div>
+      {{ end }}
+    </div>
+  </div>
+{{ end }}
